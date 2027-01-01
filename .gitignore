@@ -1,0 +1,48 @@
+# macOS
+.DS_Store
+
+# Temporary files
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# Build artifacts
+**/build/
+build/
+*.o
+*.a
+*.out
+*.bin
+*.elf
+*.map
+sdkconfig
+sdkconfig.old
+
+# ESP-IDF component manager
+managed_components/
+/components/.idf/
+**/components/.idf/
+.espressif/
+
+# CMake / language servers
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+.clangd/
+
+# Python
+*.pyc
+__pycache__/
+
+# Game data / locally generated assets (never commit)
+/th08.dat
+/thbgm.dat
+components/danmaku/assets/game_pack.bin
+tools/sim/dm_sim
+tools/sim/dm_sim_asan
+/tmp/
+*.ppm

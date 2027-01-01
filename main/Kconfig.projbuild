@@ -1,0 +1,32 @@
+menu "SakuraPod TH08 独立固件"
+
+    choice DISPLAY_QSPI_CLK
+        prompt "AMOLED QSPI 时钟（帧率/撕裂 与 黑线取舍）"
+        default DISPLAY_QSPI_60M
+        help
+            40MHz：稳定无黑线；全屏动画写屏 21ms，慢于一帧 16.7ms，撕裂明显。
+            60MHz：写屏约 14ms，撕裂明显减轻；需确认无 1px 黑竖线。
+            80MHz：写屏最快，历史实测个别屏会出 1px 黑竖线。
+
+        config DISPLAY_QSPI_40M
+            bool "40MHz（最稳）"
+        config DISPLAY_QSPI_60M
+            bool "60MHz（推荐，兼顾稳定与撕裂）"
+        config DISPLAY_QSPI_80M
+            bool "80MHz（最快，有黑线风险）"
+    endchoice
+
+    config PMU_KEY_IRQ
+        bool "AXP2101 电源键中断（GPIO49）"
+        default y
+        help
+            启用后创建 pmu_irq 任务读取 AXP2101 中断状态并维护电源键按下状态。
+            上键（PMU PWRON）的短按/长按/双键判定都依赖它。
+
+    config PMU_CHARGE_CONFIG
+        bool "AXP2101 下发充电参数（ICC/ITERM/CV）"
+        default y
+        help
+            初始化时写充电电流/截止电流/恒压 4.2V。关闭则使用 PMU 出厂默认。
+
+endmenu

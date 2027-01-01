@@ -1,0 +1,10 @@
+# Name,   Type, SubType, Offset,  Size,     Flags
+# 16MB flash（BY25Q128AS，启动日志实测 16384KB）。
+# TH08 移植把 factory 扩到 7.5MB；assets 只保留实际加载的 14/16/20/24px
+# 字体与拼音字典（约 4.60MB），18/32px 从未加载，删掉不影响小说/首页。
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  0x780000,
+assets,   data, 0x40,    0x790000, 0x470000,
+part0,    0x40, 0x1,     0xC00000, 0x100000,
+pldata,   data, 0x41,    0xD00000, 0x300000,

@@ -1,0 +1,4 @@
+## 本固件只需 IDF 本体 + 仓库内本地组件（esp_lcd_qspi_amoled 会带 cmake_utilities）
+dependencies:
+  idf:
+    version: ">=5.0.4"
