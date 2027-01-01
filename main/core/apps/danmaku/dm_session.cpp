@@ -575,7 +575,6 @@ extern "C" bool danmaku_session_run(void)
 
     pod_audio_pause();
     power_service_set_hold_awake(true);
-    pod_audio_init();
 
     uint16_t *frames[2] = {};
     for (auto *&frame : frames) {

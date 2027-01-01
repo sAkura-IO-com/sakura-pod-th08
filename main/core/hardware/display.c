@@ -328,7 +328,7 @@ esp_err_t display_draw_frame_raw(const void *buf, int x_start, int y_start,
 
 esp_err_t display_fill_black(void)
 {
-    const size_t bytes = size_t(EXAMPLE_LCD_H_RES) * EXAMPLE_LCD_V_RES * 2;
+    const size_t bytes = (size_t)EXAMPLE_LCD_H_RES * EXAMPLE_LCD_V_RES * 2;
     void *buf = heap_caps_calloc(1, bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
     if (buf == NULL) {
         return ESP_ERR_NO_MEM;

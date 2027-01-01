@@ -10,12 +10,15 @@
 
 static const char *TAG = "pod_audio";
 
+static bool s_loaded = false;
 static bool s_started = false;
 static uint8_t s_volume = AUDIO_VOL_LEVEL_DEFAULT;
 
-/* 复用主固件 NVS 里的音量档位（u8，1..30）；读不到就用默认 16。 */
+/* 复用主固件 NVS 里的音量档位（u8，1..30）；读不到就用默认 16。
+ * 只在 app_main（内部 RAM 栈）调用一次：PSRAM 栈上的音频任务不碰 flash。 */
 static void load_volume(void)
 {
+    s_loaded = true;
     nvs_handle_t nvs = 0;
     if (nvs_open("config", NVS_READONLY, &nvs) != ESP_OK) {
         return;
@@ -30,7 +33,9 @@ static void load_volume(void)
 
 void pod_audio_init(void)
 {
-    load_volume();
+    if (!s_loaded) {
+        load_volume();
+    }
     ESP_LOGI(TAG, "standalone sink ready, volume=%u/%u", (unsigned)s_volume,
              (unsigned)AUDIO_VOL_LEVEL_MAX);
 }
@@ -41,7 +46,7 @@ esp_err_t pod_audio_stream_open(const audio_stream_config_t *config,
     if (config == NULL || stream == NULL) {
         return ESP_ERR_INVALID_ARG;
     }
-    if (!s_started) {
+    if (!s_loaded) {
         load_volume();
     }
     const esp_err_t err = audio_wired_start(config ? config->sample_rate : 44100,
