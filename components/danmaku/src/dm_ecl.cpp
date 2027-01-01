@@ -163,7 +163,7 @@ struct EState {
     int32_t life = 0, initial_life = 1;
     int32_t lifetime = 0;
     int timeout = 0, timeout_sub = -1, timeout_timer = 0;
-    int thresholds[4] = {-1, -1, -1, -1};
+    int32_t thresholds[4] = {-1, -1, -1, -1};
     uint32_t spawn_seq = 0;
     uint8_t draw_layer = 2;
     uint8_t base_fx = 0;
